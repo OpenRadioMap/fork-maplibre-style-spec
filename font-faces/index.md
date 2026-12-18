@@ -10,7 +10,7 @@ Refer to the [Unicode Character Code Charts](<https://www.unicode.org/charts/>) 
 
 ## Font Resolution
 
-For every name in a symbol layer’s [`text-font`](<https://maplibre.org/maplibre-style-spec/layers/#text-font>) array, characters are matched if they are covered one of the by the font files in the corresponding entry of the `font-faces` map. Any still-unmatched characters then fall back to the [`glyphs`](<https://maplibre.org/maplibre-style-spec/glyphs/index.md>) URL if provided.
+For every name in a symbol layer’s [`text-font`](<https://maplibre.org/maplibre-style-spec/layers/index.md#text-font>) array, characters are matched if they are covered one of the by the font files in the corresponding entry of the `font-faces` map. Any still-unmatched characters then fall back to the [`glyphs`](<https://maplibre.org/maplibre-style-spec/glyphs/index.md>) URL if provided.
 
 ## Supported Fonts
 
@@ -44,4 +44,4 @@ What type of fonts are supported is implementation-defined. Unsupported fonts ar
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#6637](<https://github.com/maplibre/maplibre-gl-js/issues/6637>)) | 11.13.0 | 6.18.0 |
+| basic functionality | 6.7.0 | 11.13.0 | 6.18.0 |

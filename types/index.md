@@ -4,7 +4,7 @@ MapLibre style contains values of various types, most commonly as values for the
 
 ## Color
 
-The `color` type is a color in the [sRGB color space](<https://en.wikipedia.org/wiki/SRGB>). Colors are JSON strings in a variety of permitted formats: HTML-style hex values, RGB, RGBA, HSL, and HSLA. Predefined HTML color names, such as `yellow`, `blue`, and `transparent`, are also permitted.
+The `color` type is a color in the [sRGB color space](<https://en.wikipedia.org/wiki/SRGB>), or in the wider Display P3 color space. Colors are JSON strings in a variety of permitted formats: HTML-style hex values, RGB, RGBA, HSL, HSLA, [OKLCH and OKLAB](<https://www.w3.org/TR/css-color-4/#specifying-oklab-oklch>), and Display P3 as [`color(display-p3 r g b)`](<https://www.w3.org/TR/css-color-4/#predefined-display-p3>). Predefined HTML color names, such as `yellow`, `blue`, and `transparent`, are also permitted. An OKLCH, OKLAB or Display P3 color can lie outside sRGB. A renderer that draws in sRGB clips it to sRGB for each channel. One that draws in Display P3 shows it as specified, and clips a color outside Display P3 to it for each channel. Interpolation works on the unclipped colors, and its result is clipped the same way.
 
 ```json
 {
@@ -14,6 +14,9 @@ The `color` type is a color in the [sRGB color space](<https://en.wikipedia.org/
     "line-color": "rgba(255, 255, 0, 1)",
     "line-color": "hsl(100, 50%, 50%)",
     "line-color": "hsla(100, 50%, 50%, 1)",
+    "line-color": "oklch(96.8% 0.211 109.77)",
+    "line-color": "oklab(96.8% -0.071 0.199)",
+    "line-color": "color(display-p3 1 0.85 0)",
     "line-color": "yellow"
 }
 ```
@@ -159,7 +162,7 @@ In case `from` and `to` are equal, the `transition` will have no effect.
 
 #### Step between projection at discrete zoom levels
 
-Use a [`camera expression`](<https://maplibre.org/maplibre-style-spec/expressions/#camera-expressions>), to discretely [`step`](<https://maplibre.org/maplibre-style-spec/expressions/#step>) between projections at certain zoom levels.
+Use a [`camera expression`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#camera-expressions>), to discretely [`step`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#step>) between projections at certain zoom levels.
 
 ```ts
 type: ["step", ["zoom"],
@@ -175,7 +178,7 @@ output at zoom 11.1: "mercator"
 
 #### Animate between different projections based on zoom level\*\*
 
-Use a [`camera expression`](<https://maplibre.org/maplibre-style-spec/expressions/#camera-expressions>), to animate between projections based on zoom, using [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/#interpolate>) function. The example below will yield an adaptive globe that interpolates from `vertical-perspective` to `mercator` between zoom 10 and 12.
+Use a [`camera expression`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#camera-expressions>), to animate between projections based on zoom, using [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) function. The example below will yield an adaptive globe that interpolates from `vertical-perspective` to `mercator` between zoom 10 and 12.
 
 ```ts
 type: ["interpolate", ["linear"], ["zoom"],

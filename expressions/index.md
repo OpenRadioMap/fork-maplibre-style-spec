@@ -110,13 +110,13 @@ An expression that uses both data and camera operators is considered both a data
 
 ## Type system
 
-The input arguments to expressions, and their result values, use the same set of [types](<https://maplibre.org/maplibre-style-spec/types/index.md>) as the rest of the style specification: boolean, string, number, color, and arrays of these types. Furthermore, expressions are *type safe*: each use of an expression has a known result type and required argument types, and the SDKs verify that the result type of an expression is appropriate for the context in which it is used. For example, the result type of an expression in the `filter` property must be [boolean](<https://maplibre.org/maplibre-style-spec/types/#boolean>), and the arguments to the `"+"` operator must be [numbers](<https://maplibre.org/maplibre-style-spec/types/#number>).
+The input arguments to expressions, and their result values, use the same set of [types](<https://maplibre.org/maplibre-style-spec/types/index.md>) as the rest of the style specification: boolean, string, number, color, and arrays of these types. Furthermore, expressions are *type safe*: each use of an expression has a known result type and required argument types, and the SDKs verify that the result type of an expression is appropriate for the context in which it is used. For example, the result type of an expression in the `filter` property must be [boolean](<https://maplibre.org/maplibre-style-spec/types/index.md#boolean>), and the arguments to the `"+"` operator must be [numbers](<https://maplibre.org/maplibre-style-spec/types/index.md#number>).
 
-When working with feature data, the type of a feature property value is typically not known ahead of time by the SDK. To preserve type safety, when evaluating a data expression, the SDK will check that the property value is appropriate for the context. For example, if you use the expression `["get", "feature-color"]` for the [`circle-color`](<https://maplibre.org/maplibre-style-spec/layers/#circle-color>) property, the SDK will verify that the `feature-color` value of each feature is a string identifying a valid [color](<https://maplibre.org/maplibre-style-spec/types/#color>). If this check fails, an error will be indicated in an SDK-specific way (typically a log message), and the default value for the property will be used instead.
+When working with feature data, the type of a feature property value is typically not known ahead of time by the SDK. To preserve type safety, when evaluating a data expression, the SDK will check that the property value is appropriate for the context. For example, if you use the expression `["get", "feature-color"]` for the [`circle-color`](<https://maplibre.org/maplibre-style-spec/layers/index.md#circle-color>) property, the SDK will verify that the `feature-color` value of each feature is a string identifying a valid [color](<https://maplibre.org/maplibre-style-spec/types/index.md#color>). If this check fails, an error will be indicated in an SDK-specific way (typically a log message), and the default value for the property will be used instead.
 
-In most cases, this verification will occur automatically wherever it is needed. However, in certain situations, the SDK may be unable to automatically determine the expected result type of a data expression from surrounding context. For example, it is not clear whether the expression `["<", ["get", "a"], ["get", "b"]]` is attempting to compare strings or numbers. In situations like this, you can use one of the *type assertion* expression operators to indicate the expected type of a data expression: `["<", ["number", ["get", "a"]], ["number", ["get", "b"]]]`. A type assertion checks that the feature data matches the expected type of the data expression. If this check fails, it produces an error and causes the whole expression to fall back to the default value for the property being defined. The assertion operators are [`array`](<https://maplibre.org/maplibre-style-spec/types/#array>), [`boolean`](<https://maplibre.org/maplibre-style-spec/types/#boolean>), [`number`](<https://maplibre.org/maplibre-style-spec/types/#number>), and [`string`](<https://maplibre.org/maplibre-style-spec/types/#string>).
+In most cases, this verification will occur automatically wherever it is needed. However, in certain situations, the SDK may be unable to automatically determine the expected result type of a data expression from surrounding context. For example, it is not clear whether the expression `["<", ["get", "a"], ["get", "b"]]` is attempting to compare strings or numbers. In situations like this, you can use one of the *type assertion* expression operators to indicate the expected type of a data expression: `["<", ["number", ["get", "a"]], ["number", ["get", "b"]]]`. A type assertion checks that the feature data matches the expected type of the data expression. If this check fails, it produces an error and causes the whole expression to fall back to the default value for the property being defined. The assertion operators are [`array`](<https://maplibre.org/maplibre-style-spec/types/index.md#array>), [`boolean`](<https://maplibre.org/maplibre-style-spec/types/index.md#boolean>), [`number`](<https://maplibre.org/maplibre-style-spec/types/index.md#number>), and [`string`](<https://maplibre.org/maplibre-style-spec/types/index.md#string>).
 
-Expressions perform only one kind of implicit type conversion: a data expression used in a context where a [color](<https://maplibre.org/maplibre-style-spec/types/#color>) is expected will convert a string representation of a color to a color value. In all other cases, if you want to convert between types, you must use one of the *type conversion* expression operators: [`to-boolean`](<#to-boolean>), [`to-number`](<#to-number>), [`to-string`](<#to-string>), or [`to-color`](<#to-color>). For example, if you have a feature property that stores numeric values in string format, and you want to use those values as numbers rather than strings, you can use an expression such as `["to-number", ["get", "property-name"]]`.
+Expressions perform only one kind of implicit type conversion: a data expression used in a context where a [color](<https://maplibre.org/maplibre-style-spec/types/index.md#color>) is expected will convert a string representation of a color to a color value. In all other cases, if you want to convert between types, you must use one of the *type conversion* expression operators: [`to-boolean`](<#to-boolean>), [`to-number`](<#to-number>), [`to-string`](<#to-string>), or [`to-color`](<#to-color>). For example, if you have a feature property that stores numeric values in string format, and you want to use those values as numbers rather than strings, you can use an expression such as `["to-number", ["get", "property-name"]]`.
 
 If an expression accepts an array argument and the user supplies an array literal, that array *must* be wrapped in a `literal` expression (see the examples below). When GL-JS encounters an array in a style-spec property value, it will assume that the array is an expression and try to parse it; the library has no way to distinguish between an expression which failed validation and an array literal unless the developer makes this distinction explicit with the `literal` operator. The `literal` operator is not necessary if the array is returned from a sub-expression, e.g. `["in", 1, ["get", "myArrayProp"]]`.
 
@@ -175,7 +175,7 @@ Example:
 
 ### var
 
-References variable bound using [`let`](<https://maplibre.org/maplibre-style-spec/expressions/#let>).
+References variable bound using [`let`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#let>).
 
 - [Visualize population density](<https://maplibre.org/maplibre-gl-js/docs/examples/visualize-population-density/>)
 
@@ -185,7 +185,7 @@ Syntax:
 ["var", var_name]: any
 ```
 
-- `var_name`: `string literal`- The name of the variable bound using [`let`](<https://maplibre.org/maplibre-style-spec/expressions/#let>).
+- `var_name`: `string literal`- The name of the variable bound using [`let`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#let>).
 
 Example:
 
@@ -248,7 +248,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 6.6.0 | ❌ ([\#4401](<https://github.com/maplibre/maplibre-native/issues/4401>)) | ❌ ([\#4401](<https://github.com/maplibre/maplibre-native/issues/4401>)) |
+| basic functionality | 6.6.0 | 13.7.1 | 6.31.0 |
 
 ### array
 
@@ -390,7 +390,7 @@ Example:
 
 ### collator
 
-Returns a `collator` for use in locale-dependent comparison operations. Use [`resolved-locale`](<https://maplibre.org/maplibre-style-spec/expressions/#resolved-locale>) to test the results of locale fallback behavior.
+Returns a `collator` for use in locale-dependent comparison operations. Use [`resolved-locale`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#resolved-locale>) to test the results of locale fallback behavior.
 
 Syntax:
 
@@ -424,7 +424,7 @@ Example:
 
 ### format
 
-Returns a `formatted` string for displaying mixed-format text in the [`text-field`](<https://maplibre.org/maplibre-style-spec/layers/#text-field>) property. The input may contain a string literal or expression, including an [`'image'`](<#image>) expression. Strings may be followed by a style override object.
+Returns a `formatted` string for displaying mixed-format text in the [`text-field`](<https://maplibre.org/maplibre-style-spec/layers/index.md#text-field>) property. The input may contain a string literal or expression, including an [`'image'`](<#image>) expression. Strings may be followed by a style override object.
 
 - [Change the case of labels](<https://maplibre.org/maplibre-gl-js/docs/examples/change-the-case-of-labels/>)
 - [Display and style rich text labels](<https://maplibre.org/maplibre-gl-js/docs/examples/display-and-style-rich-text-labels/>)
@@ -441,13 +441,13 @@ Syntax:
 
   - `text-font`: `string` - Overrides the font stack specified by the root layout property.
   - `text-color`: `color` - Overrides the color specified by the root paint property.
-  - `font-scale`: `number` - Applies a scaling factor on [`text-size`](<https://maplibre.org/maplibre-style-spec/layers/#text-size>) as specified by the root layout property.
+  - `font-scale`: `number` - Applies a scaling factor on [`text-size`](<https://maplibre.org/maplibre-style-spec/layers/index.md#text-size>) as specified by the root layout property.
   - `vertical-align`: `"bottom" | "center" | "top"` - Aligns a vertical text section or image in relation to the row it belongs to. Refer to [the design proposal](<https://github.com/maplibre/maplibre-style-spec/issues/832>) for more details.  
     Possible values are:
 
-    - `"bottom"` *default* - align the bottom of this section with the bottom of other sections.
-    - `"center"` - align the center of this section with the center of other sections.
-    - `"top"` - align the top of this section with the top of other sections.
+    - `"bottom"` *default* - align the bottom of this section with the bottom of other sections. ![Visual representation of bottom alignment](<https://github.com/user-attachments/assets/0474a2fd-a4b2-417c-9187-7a13a28695bc>)
+    - `"center"` - align the center of this section with the center of other sections. ![Visual representation of center alignment](<https://github.com/user-attachments/assets/92237455-be6d-4c5d-b8f6-8127effc1950>)
+    - `"top"` - align the top of this section with the top of other sections. ![Visual representation of top alignment](<https://github.com/user-attachments/assets/45dccb28-d977-4abb-a006-4ea9792b7c53>)
 
 Example:
 
@@ -474,7 +474,7 @@ Example:
 
 ### image
 
-Returns an `image` type for use in [`icon-image`](<https://maplibre.org/maplibre-style-spec/layers/#icon-image>), `*-pattern` entries and as a section in the [`format`](<https://maplibre.org/maplibre-style-spec/expressions/#format>) expression. If set, the `image` argument will check that the requested image exists in the style and will return either the resolved image name or `null`, depending on whether or not the image is currently in the style. This validation process is synchronous and requires the image to have been added to the style before requesting it in the `image` argument.
+Returns an `image` type for use in [`icon-image`](<https://maplibre.org/maplibre-style-spec/layers/index.md#icon-image>), `*-pattern` entries and as a section in the [`format`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#format>) expression. If set, the `image` argument will check that the requested image exists in the style and will return either the resolved image name or `null`, depending on whether or not the image is currently in the style. This validation process is synchronous and requires the image to have been added to the style before requesting it in the `image` argument.
 
 - [Use a fallback image](<https://maplibre.org/maplibre-gl-js/docs/examples/use-a-fallback-image/>)
 
@@ -654,7 +654,7 @@ Example:
 
 Determines whether an item exists in an array or a substring exists in a string.
 
-- [Measure distances](<https://maplibre.org/maplibre-gl-js/docs/examples/measure-distances/>)
+- [Select features with boxZoomEnd callback](<https://maplibre.org/maplibre-gl-js/docs/examples/select-features-with-boxzoomend-callback/>)
 
 Syntax:
 
@@ -733,7 +733,7 @@ Example:
 
 ### global-state
 
-Retrieves a property value from global state that can be set with platform-specific APIs. Defaults can be provided using the [`state`](<https://maplibre.org/maplibre-style-spec/root/#state>) root property. Returns `null` if no value nor default value is set for the retrieved property.
+Retrieves a property value from global state that can be set with platform-specific APIs. Defaults can be provided using the [`state`](<https://maplibre.org/maplibre-style-spec/root/index.md#state>) root property. Returns `null` if no value nor default value is set for the retrieved property.
 
 Syntax:
 
@@ -929,7 +929,7 @@ Example:
 
 ### \==
 
-Returns `true` if the input values are equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>) argument to control locale-dependent string comparisons.
+Returns `true` if the input values are equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>) argument to control locale-dependent string comparisons.
 
 - [Add multiple geometries from one GeoJSON source](<https://maplibre.org/maplibre-gl-js/docs/examples/add-multiple-geometries-from-one-geojson-source/>)
 - [Create a time slider](<https://maplibre.org/maplibre-gl-js/docs/examples/create-a-time-slider/>)
@@ -959,7 +959,7 @@ Example:
 
 ### !=
 
-Returns `true` if the input values are not equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>) argument to control locale-dependent string comparisons.
+Returns `true` if the input values are not equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>) argument to control locale-dependent string comparisons.
 
 - [Display HTML clusters with custom properties](<https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/>)
 
@@ -986,7 +986,7 @@ Example:
 
 ### \>
 
-Returns `true` if the first input is strictly greater than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>) argument to control locale-dependent string comparisons.
+Returns `true` if the first input is strictly greater than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>) argument to control locale-dependent string comparisons.
 
 Syntax:
 
@@ -1012,7 +1012,7 @@ Example:
 
 ### \<
 
-Returns `true` if the first input is strictly less than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>) argument to control locale-dependent string comparisons.
+Returns `true` if the first input is strictly less than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>) argument to control locale-dependent string comparisons.
 
 - [Display HTML clusters with custom properties](<https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/>)
 
@@ -1040,7 +1040,7 @@ Example:
 
 ### \>=
 
-Returns `true` if the first input is greater than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>) argument to control locale-dependent string comparisons.
+Returns `true` if the first input is greater than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>) argument to control locale-dependent string comparisons.
 
 - [Display HTML clusters with custom properties](<https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/>)
 
@@ -1068,7 +1068,7 @@ Example:
 
 ### \<=
 
-Returns `true` if the first input is less than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>) argument to control locale-dependent string comparisons.
+Returns `true` if the first input is less than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>) argument to control locale-dependent string comparisons.
 
 Syntax:
 
@@ -1278,7 +1278,7 @@ Example:
 
 ### interpolate-hcl
 
-Produces continuous, smooth results by interpolating between pairs of input and output values ("stops"). Works like [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/#interpolate>), but the output type must be `color` or `array<color>`, and the interpolation is performed in the Hue-Chroma-Luminance color space.
+Produces continuous, smooth results by interpolating between pairs of input and output values ("stops"). Works like [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>), but the output type must be `color` or `array<color>`, and the interpolation is performed in the Hue-Chroma-Luminance color space.
 
 Syntax:
 
@@ -1319,11 +1319,11 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 0.49.0 | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) |
+| basic functionality | 0.49.0 | 13.7.1 | 7.0.0 |
 
 ### interpolate-lab
 
-Produces continuous, smooth results by interpolating between pairs of input and output values ("stops"). Works like [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/#interpolate>), but the output type must be `color` or `array<color>`, and the interpolation is performed in the CIELAB color space.
+Produces continuous, smooth results by interpolating between pairs of input and output values ("stops"). Works like [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>), but the output type must be `color` or `array<color>`, and the interpolation is performed in the CIELAB color space.
 
 Syntax:
 
@@ -1364,7 +1364,97 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 0.49.0 | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) |
+| basic functionality | 0.49.0 | 13.7.1 | 7.0.0 |
+
+### interpolate-oklch
+
+Produces continuous, smooth results by interpolating between pairs of input and output values ("stops"). Works like [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>), but the output type must be `color` or `array<color>`, and the interpolation is performed in the OKLCH color space as [CSS Color 4](<https://www.w3.org/TR/css-color-4/#interpolation>) does it: hue takes the shorter way around, a gray stop takes the other stop's hue, and lightness and chroma are premultiplied by alpha. A result outside sRGB is clipped like an `oklch()` color.
+
+Syntax:
+
+```js
+["interpolate-oklch", interpolation_type, input, stop_input_1, stop_output_1, ..., stop_input_n, stop_output_n]: color | array<color>
+```
+
+- `interpolation_type`: `interpolation`- The interpolation type.  
+  An interpolation defines how to transition between items. The first element of an interpolation array is a string naming the interpolation operator, e.g. `"linear"` or `"exponential"`. Elements that follow (if any) are the *arguments* to the interpolation.  
+  Possible values are:  
+  \- `["linear"]`: Interpolates linearly between the pair of stops just less than and just greater than the input  
+  \- `["exponential", base]`: Interpolates exponentially between the stops just less than and just greater than the input.  
+  Parameters are:  
+  `base`: rate at which the output increases in `f(x) = x^r`. Values higher than 1 increase, close to one behaves linearly, and below one decrease.  
+  \- `["cubic-bezier", x1, y1, x2, y2]`: Interpolates using the cubic bézier curve defined by the given control points.  
+  Parameters are:  
+  `x1`: X-coordinate of the first control point. Must be between zero and one for a valid monotonic easing curve. Controls how quickly the curve speeds up at the beginning.  
+  `y1`: Y-coordinate of the first control point. Typically between zero and one, but may exceed this range for overshoot effects. Influences the starting slope of the curve.  
+  `x2`: X-coordinate of the second control point. Must be between zero and one for a valid monotonic easing curve. Controls when the curve begins to decelerate toward the end.  
+  `y2`: Y-coordinate of the second control point. Typically between zero and one, but may exceed this range for overshoot effects. Influences the ending slope of the curve.
+- `input`: `number`
+- `stop_input_i`: `number literal`
+- `stop_output_i`: `color | array<color>`
+
+Example:
+
+```json
+"some-property": [
+    "interpolate-oklch",
+    ["linear"],
+    ["zoom"],
+    15,
+    "#f00",
+    15.05,
+    "#00f"
+]
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | 6.19.0 | ❌ ([\#4970](<https://github.com/maplibre/maplibre-native/issues/4970>)) | ❌ ([\#4970](<https://github.com/maplibre/maplibre-native/issues/4970>)) |
+
+### interpolate-oklab
+
+Produces continuous, smooth results by interpolating between pairs of input and output values ("stops"). Works like [`interpolate`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>), but the output type must be `color` or `array<color>`, and the interpolation is performed in the OKLAB color space as [CSS Color 4](<https://www.w3.org/TR/css-color-4/#interpolation>) does it: lightness, a and b are premultiplied by alpha. A result outside sRGB is clipped like an `oklab()` color.
+
+Syntax:
+
+```js
+["interpolate-oklab", interpolation_type, input, stop_input_1, stop_output_1, ..., stop_input_n, stop_output_n]: color | array<color>
+```
+
+- `interpolation_type`: `interpolation`- The interpolation type.  
+  An interpolation defines how to transition between items. The first element of an interpolation array is a string naming the interpolation operator, e.g. `"linear"` or `"exponential"`. Elements that follow (if any) are the *arguments* to the interpolation.  
+  Possible values are:  
+  \- `["linear"]`: Interpolates linearly between the pair of stops just less than and just greater than the input  
+  \- `["exponential", base]`: Interpolates exponentially between the stops just less than and just greater than the input.  
+  Parameters are:  
+  `base`: rate at which the output increases in `f(x) = x^r`. Values higher than 1 increase, close to one behaves linearly, and below one decrease.  
+  \- `["cubic-bezier", x1, y1, x2, y2]`: Interpolates using the cubic bézier curve defined by the given control points.  
+  Parameters are:  
+  `x1`: X-coordinate of the first control point. Must be between zero and one for a valid monotonic easing curve. Controls how quickly the curve speeds up at the beginning.  
+  `y1`: Y-coordinate of the first control point. Typically between zero and one, but may exceed this range for overshoot effects. Influences the starting slope of the curve.  
+  `x2`: X-coordinate of the second control point. Must be between zero and one for a valid monotonic easing curve. Controls when the curve begins to decelerate toward the end.  
+  `y2`: Y-coordinate of the second control point. Typically between zero and one, but may exceed this range for overshoot effects. Influences the ending slope of the curve.
+- `input`: `number`
+- `stop_input_i`: `number literal`
+- `stop_output_i`: `color | array<color>`
+
+Example:
+
+```json
+"some-property": [
+    "interpolate-oklab",
+    ["linear"],
+    ["zoom"],
+    15,
+    "#f00",
+    15.05,
+    "#00f"
+]
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | 6.19.0 | ❌ ([\#5000](<https://github.com/maplibre/maplibre-native/issues/5000>)) | ❌ ([\#5000](<https://github.com/maplibre/maplibre-native/issues/5000>)) |
 
 ## Math
 
@@ -2103,7 +2193,7 @@ Example:
 
 ### line-progress
 
-Gets the progress along a gradient line. Can only be used in the [`line-gradient`](<https://maplibre.org/maplibre-style-spec/layers/#line-gradient>) property.
+Gets the progress along a gradient line. Can only be used in the [`line-gradient`](<https://maplibre.org/maplibre-style-spec/layers/index.md#line-gradient>) property.
 
 Syntax:
 
@@ -2171,11 +2261,75 @@ Example:
 | --- | --- | --- | --- |
 | basic functionality | 0.41.0 | 6.0.0 | 4.0.0 |
 
+## Camera
+
+### pitch
+
+Returns the current pitch of the map in degrees. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.
+
+Syntax:
+
+```js
+["pitch"]: number
+```
+
+Example:
+
+```json
+"some-property": [">", ["pitch"], 45]
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | 6.21.0 | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+
+### bearing
+
+Returns the current bearing of the map in degrees. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.
+
+Syntax:
+
+```js
+["bearing"]: number
+```
+
+Example:
+
+```json
+"some-property": ["<", ["abs", ["bearing"]], 90]
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | 6.21.0 | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+
+### distance-from-camera
+
+Returns how far the symbol is from the camera, measured along the camera's view and relative to the center of the map: `1` at the center and everywhere on a map without pitch, `2` twice as far as the center and `0.5` half as far. Use it to hide symbols that are too far from the camera, such as those near the horizon of a pitched map, or too close to it. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.
+
+![Side view of a camera pitched 60° and the matching screen: the map center is at 1, the bottom of the screen at 0.63 and the top at 2.37](<https://maplibre.org/maplibre-style-spec/assets/distance-from-camera.svg>)
+
+Syntax:
+
+```js
+["distance-from-camera"]: number
+```
+
+Example:
+
+```json
+"some-property": ["<", ["distance-from-camera"], 3]
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9321](<https://github.com/maplibre/maplibre-gl-js/issues/9321>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+
 ## Heatmap
 
 ### heatmap-density
 
-Gets the kernel density estimation of a pixel in a heatmap layer, which is a relative measure of how many data points are crowded around a particular pixel. Can only be used in the [`heatmap-color`](<https://maplibre.org/maplibre-style-spec/layers/#heatmap-color>) property.
+Gets the kernel density estimation of a pixel in a heatmap layer, which is a relative measure of how many data points are crowded around a particular pixel. Can only be used in the [`heatmap-color`](<https://maplibre.org/maplibre-style-spec/layers/index.md#heatmap-color>) property.
 
 Syntax:
 
@@ -2214,7 +2368,7 @@ Example:
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
 | basic functionality | 5.6.0 | 13.0.0 | 6.24.0 |
-| [`fill-extrusion-color`](<https://maplibre.org/maplibre-style-spec/layers/#fill-extrusion-color>) | ❌ ([\#8799](<https://github.com/maplibre/maplibre-gl-js/issues/8799>)) | ❌ ([\#4787](<https://github.com/maplibre/maplibre-native/issues/4787>)) | ❌ ([\#4787](<https://github.com/maplibre/maplibre-native/issues/4787>)) |
+| [`fill-extrusion-color`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-color>) | ❌ ([\#8799](<https://github.com/maplibre/maplibre-gl-js/issues/8799>)) | ❌ ([\#4787](<https://github.com/maplibre/maplibre-native/issues/4787>)) | ❌ ([\#4787](<https://github.com/maplibre/maplibre-native/issues/4787>)) |
 
 ## String
 
@@ -2290,7 +2444,7 @@ Example:
 
 ### concat
 
-Returns a `string` consisting of the concatenation of the inputs. Each input is converted to a string as if by [`to-string`](<https://maplibre.org/maplibre-style-spec/expressions/#to-string>).
+Returns a `string` consisting of the concatenation of the inputs. Each input is converted to a string as if by [`to-string`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#to-string>).
 
 - [Add a generated icon to the map](<https://maplibre.org/maplibre-gl-js/docs/examples/add-a-generated-icon-to-the-map/>)
 - [Create a time slider](<https://maplibre.org/maplibre-gl-js/docs/examples/create-a-time-slider/>)
@@ -2317,7 +2471,7 @@ Example:
 
 ### resolved-locale
 
-Returns the IETF language tag of the locale being used by the provided [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/#collator>). This can be used to determine the default system locale, or to determine if a requested locale was successfully loaded.
+Returns the IETF language tag of the locale being used by the provided [`collator`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#collator>). This can be used to determine the default system locale, or to determine if a requested locale was successfully loaded.
 
 Syntax:
 
